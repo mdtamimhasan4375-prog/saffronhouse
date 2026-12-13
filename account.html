@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Saffron House</title>
+<meta name="description" content="Demo Saffron House account — profile, order history, reservations and settings.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("saffron_theme")||"light";}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">🔥 Free delivery on orders over $30 &nbsp;·&nbsp; Open daily 11 AM – 11 PM</div>
+<header class="site">
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="Saffron House home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b45309"/><circle cx="32" cy="32" r="24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-dasharray="4 4"/><path d="M32 14c4 7 10 10 10 18a10 10 0 1 1-20 0c0-8 6-11 10-18z" fill="#f59e0b"/><path d="M32 26c2 3.5 5 5 5 9a5 5 0 1 1-10 0c0-4 3-5.5 5-9z" fill="#fff7ed"/></svg><span>Saffron House<small>Kitchen &amp; Grill</small></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="reservation.html">Reservation</a>
+      <a href="order.html">Order</a>
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+      <a href="account.html" class="active">Account</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">🌙</button>
+      <a class="btn btn-ghost" href="signup.html">Sign Up</a>
+      <button class="btn btn-primary cart-btn" type="button" data-open-cart>🧺 Order<span class="cart-count" style="display:none">0</span></button>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+<section class="page-hero"><div class="container">
+  <span class="eyebrow">My Account</span><h1>Your Saffron House</h1><p>Demo profile, order history and reservations — saved only in your browser.</p>
+</div></section>
+<section><div class="container">
+  <div class="form-card" id="account-guest" hidden>
+    <div class="empty"><div class="big">👋</div>
+    <h2 style="margin:.4rem 0">You are browsing as a guest</h2>
+    <p>Log in or create a demo account to see your profile here. Any demo orders or reservations you make will still appear below.</p>
+    <p><a class="btn btn-primary" href="login.html">Login (Demo)</a> <a class="btn btn-ghost" href="signup.html">Sign Up</a></p></div>
+  </div>
+
+  <div class="layout-2" id="account-main">
+    <div>
+      <div class="form-card">
+        <div class="review-head"><div class="avatar" id="account-avatar" style="background:#b45309">S</div>
+          <div><strong id="account-name" style="font-size:1.2rem">Demo Guest</strong><small id="account-email">—</small></div></div>
+        <p style="color:var(--muted);margin:.4rem 0 1rem">🧪 Demo account stored only in this browser (localStorage). No password is ever stored, sent or logged.</p>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <a class="btn btn-primary" href="menu.html">Order Food</a>
+          <a class="btn btn-ghost" href="reservation.html">Book a Table</a>
+          <button class="btn btn-ghost" type="button" id="logout-btn">Logout</button>
+        </div>
+      </div>
+
+      <div class="form-card" style="margin-top:1.4rem">
+        <h2 style="margin-top:0">🧺 Order History</h2>
+        <div id="order-history"></div>
+        <p id="clear-orders-wrap" hidden><button class="link-btn" type="button" id="clear-orders">Clear order history</button></p>
+      </div>
+
+      <div class="form-card" style="margin-top:1.4rem">
+        <h2 style="margin-top:0">🍽️ Reservation History</h2>
+        <div id="reservation-history"></div>
+        <p id="clear-reservations-wrap" hidden><button class="link-btn" type="button" id="clear-reservations">Clear reservation history</button></p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2 style="margin-top:0">⚙️ Profile &amp; Settings</h2>
+      <form id="profile-form" novalidate>
+        <div class="field" style="margin-bottom:1rem"><label for="profile-name">Full name</label><input id="profile-name" type="text" placeholder="Your name" autocomplete="name"></div>
+        <div class="field" style="margin-bottom:1rem"><label for="profile-email">Email</label><input id="profile-email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+        <div class="field" style="margin-bottom:1rem"><label for="profile-phone">Phone (optional)</label><input id="profile-phone" type="tel" placeholder="+1 555 000 1234" autocomplete="tel"></div>
+        <div class="field" style="margin-bottom:1rem"><label for="profile-address">Default delivery address (optional)</label><input id="profile-address" type="text" placeholder="House, street, area" autocomplete="street-address"></div>
+        <label class="check-row"><input type="checkbox" id="pref-offers"> Email me offers &amp; new dishes (demo)</label>
+        <label class="check-row"><input type="checkbox" id="pref-reminders"> Reservation reminders (demo)</label>
+        <div class="field" style="margin:1rem 0"><label for="pref-theme">Theme</label>
+          <select id="pref-theme"><option value="light">☀️ Light</option><option value="dark">🌙 Dark</option></select></div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Save Profile &amp; Settings</button>
+      </form>
+      <div class="success-box" id="profile-success" role="status"></div>
+      <p style="color:var(--muted);font-size:.9rem">Need help? <a href="contact.html" style="color:var(--brand);font-weight:800">Contact us / FAQ →</a></p>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="color:#fff"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b45309"/><circle cx="32" cy="32" r="24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-dasharray="4 4"/><path d="M32 14c4 7 10 10 10 18a10 10 0 1 1-20 0c0-8 6-11 10-18z" fill="#f59e0b"/><path d="M32 26c2 3.5 5 5 5 9a5 5 0 1 1-10 0c0-4 3-5.5 5-9z" fill="#fff7ed"/></svg><span>Saffron House<small>Kitchen &amp; Grill</small></span></a>
+        <p style="opacity:.85;max-width:20rem">An original restaurant concept demo. Fresh, warm and made with care — every single day.</p>
+        <form class="newsletter-form" style="display:flex;gap:.5rem;margin-top:1rem">
+          <input type="email" placeholder="Email for offers" aria-label="Email for offers" style="flex:1;padding:.7rem .9rem;border-radius:999px;border:0;min-width:0">
+          <button class="btn btn-primary" type="submit" style="padding:.7rem 1.1rem">Join</button>
+        </form>
+      </div>
+      <div><h4>Explore</h4><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="order.html">Order Online</a><a href="reservation.html">Reservation</a><a href="contact.html">Contact &amp; FAQ</a></div>
+      <div><h4>Account</h4><a href="account.html">My Account</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a><a href="order.html">My Order</a><a href="reservation.html">Book a Table</a></div>
+      <div><h4>Visit Us</h4><p style="margin:.2rem 0">128 Spice Lane<br>Open daily 11 AM – 11 PM<br>☎ +1 (555) 012-3456<br>✉ hello@saffronhouse.example</p></div>
+    </div>
+    <div class="copyright">© 2026 Saffron House — original demo concept. No real orders are processed on this site.</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron House — Restaurant &amp; Food Delivery</title>
+<meta name="description" content="Saffron House — original restaurant concept. Biryani, tandoor, curries, desserts and drinks, delivered warm.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("saffron_theme")||"light";}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">🔥 Free delivery on orders over $30 &nbsp;·&nbsp; Open daily 11 AM – 11 PM</div>
+<header class="site">
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="Saffron House home">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b45309"/><circle cx="32" cy="32" r="24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-dasharray="4 4"/><path d="M32 14c4 7 10 10 10 18a10 10 0 1 1-20 0c0-8 6-11 10-18z" fill="#f59e0b"/><path d="M32 26c2 3.5 5 5 5 9a5 5 0 1 1-10 0c0-4 3-5.5 5-9z" fill="#fff7ed"/></svg>
+      <span>Saffron House<small>Kitchen &amp; Grill</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" class="active">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="reservation.html">Reservation</a>
+      <a href="order.html">Order</a>
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">🌙</button>
+      <a class="btn btn-ghost" href="signup.html">Sign Up</a>
+      <button class="btn btn-primary cart-btn" type="button" data-open-cart>🧺 Order<span class="cart-count" style="display:none">0</span></button>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">★ Rated 4.9 by 12,000+ guests</span>
+      <h1>Real flavour, <em>saffron-kissed</em>, delivered warm.</h1>
+      <p>Slow-cooked curries, clay-oven breads and fragrant biryani — made fresh every day at Saffron House and brought to your door in about 35 minutes.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="menu.html">Explore the Menu →</a>
+        <a class="btn btn-light" href="reservation.html">Book a Table</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>35 min</b><span>Average delivery</span></div>
+        <div><b>15+</b><span>Signature dishes</span></div>
+        <div><b>12k+</b><span>Happy guests</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="plate"><div class="plate-inner">🍛</div></div>
+      <div class="float-card fc1">⭐ 4.9 rating<small>2,400+ reviews</small></div>
+      <div class="float-card fc2">🛵 Free delivery<small>On orders $30+</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--brand)">Guest Favourites</span>
+      <h2>Popular Dishes</h2>
+      <p>The plates our guests order again and again. Add any dish straight to your order.</p>
+    </div>
+    <div class="grid" id="popular-dishes"></div>
+    <p style="text-align:center;margin-top:2.2rem"><a class="btn btn-primary" href="menu.html">See Full Menu →</a></p>
+  </div>
+</section>
+
+<section style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="container about">
+    <div class="about-art">
+      <div><div class="big">👨‍🍳</div><h3 style="font-size:1.6rem;margin:.6rem 0 .2rem">From our clay oven,<br>to your table.</h3><p style="opacity:.9">Est. 2016 · Family owned</p></div>
+    </div>
+    <div>
+      <span class="eyebrow" style="color:var(--brand)">Our Story</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.6rem);margin:.4rem 0">A small kitchen with a big heart</h2>
+      <p style="color:var(--muted)">Saffron House began as a family kitchen with one clay oven and a notebook of grandmother's recipes. Today we serve the neighbourhood the same way: spices ground in-house, breads rolled to order, and nothing rushed.</p>
+      <ul class="checks">
+        <li>Spices ground fresh every morning</li>
+        <li>Clay-oven naan baked to order</li>
+        <li>Vegetarian &amp; gluten-free options daily</li>
+        <li>Locally sourced vegetables and dairy</li>
+      </ul>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem">
+        <a class="btn btn-primary" href="reservation.html">Reserve Your Evening</a>
+        <a class="btn btn-ghost" href="menu.html">Browse Dishes</a>
+        <a class="btn btn-ghost" href="contact.html">Contact &amp; FAQ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--brand)">Reviews</span>
+      <h2>What Guests Say</h2>
+      <p>Real words from the people who eat with us every week.</p>
+    </div>
+    <div class="grid">
+      <article class="card review">
+        <div class="review-head"><div class="avatar" style="background:#b45309">A</div><div><strong>Ayesha Rahman</strong><small>Regular since 2019</small></div></div>
+        <div class="stars">★★★★★</div>
+        <p>“The saffron biryani tastes like a celebration. Delivery is always hot, always on time — our Friday family ritual now.”</p>
+      </article>
+      <article class="card review">
+        <div class="review-head"><div class="avatar" style="background:#dc2626">D</div><div><strong>Daniel Carter</strong><small>Food blogger</small></div></div>
+        <div class="stars">★★★★★</div>
+        <p>“Butter chicken with three-cheese naan is the best pairing in the city. Booked a table for our anniversary the same week.”</p>
+      </article>
+      <article class="card review">
+        <div class="review-head"><div class="avatar" style="background:#16a34a">M</div><div><strong>Maria Lopez</strong><small>Weekend guest</small></div></div>
+        <div class="stars">★★★★★</div>
+        <p>“Warm staff, generous portions, and that mango saffron lassi… I dream about it. Reservation took less than a minute.”</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="cta">
+      <span class="eyebrow">Hungry?</span>
+      <h2>Your table — or your doorstep — is waiting.</h2>
+      <p style="opacity:.92">Order in minutes, or reserve a table for tonight.</p>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem">
+        <a class="btn btn-light" href="menu.html">Order Food</a>
+        <a class="btn btn-ghost" href="reservation.html">Book a Table</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="color:#fff">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b45309"/><path d="M32 14c4 7 10 10 10 18a10 10 0 1 1-20 0c0-8 6-11 10-18z" fill="#f59e0b"/></svg>
+          <span>Saffron House<small>Kitchen &amp; Grill</small></span>
+        </a>
+        <p style="opacity:.85;max-width:20rem">An original restaurant concept demo. Fresh, warm and made with care — every single day.</p>
+        <form class="newsletter-form" style="display:flex;gap:.5rem;margin-top:1rem">
+          <input type="email" placeholder="Email for offers" aria-label="Email for offers" style="flex:1;padding:.7rem .9rem;border-radius:999px;border:0;min-width:0">
+          <button class="btn btn-primary" type="submit" style="padding:.7rem 1.1rem">Join</button>
+        </form>
+      </div>
+      <div><h4>Explore</h4><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="order.html">Order Online</a><a href="reservation.html">Reservation</a><a href="contact.html">Contact &amp; FAQ</a></div>
+      <div><h4>Account</h4><a href="account.html">My Account</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a><a href="order.html">My Order</a><a href="reservation.html">Book a Table</a></div>
+      <div><h4>Visit Us</h4><p style="margin:.2rem 0">128 Spice Lane<br>Open daily 11 AM – 11 PM<br>☎ +1 (555) 012-3456<br>✉ hello@saffronhouse.example</p></div>
+    </div>
+    <div class="copyright">© 2026 Saffron House — original demo concept. No real orders are processed on this site.</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

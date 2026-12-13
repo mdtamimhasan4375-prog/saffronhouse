@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order — Saffron House</title>
+<meta name="description" content="Review your Saffron House order and complete the demo checkout.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("saffron_theme")||"light";}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">🔥 Free delivery on orders over $30 &nbsp;·&nbsp; Open daily 11 AM – 11 PM</div>
+<header class="site">
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="Saffron House home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b45309"/><circle cx="32" cy="32" r="24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-dasharray="4 4"/><path d="M32 14c4 7 10 10 10 18a10 10 0 1 1-20 0c0-8 6-11 10-18z" fill="#f59e0b"/><path d="M32 26c2 3.5 5 5 5 9a5 5 0 1 1-10 0c0-4 3-5.5 5-9z" fill="#fff7ed"/></svg><span>Saffron House<small>Kitchen &amp; Grill</small></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="reservation.html">Reservation</a>
+      <a href="order.html" class="active">Order</a>
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">🌙</button>
+      <a class="btn btn-ghost" href="signup.html">Sign Up</a>
+      <button class="btn btn-primary cart-btn" type="button" data-open-cart>🧺 Order<span class="cart-count" style="display:none">0</span></button>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+<section class="page-hero"><div class="container">
+  <span class="eyebrow">Checkout</span><h1>Your Order</h1><p>Adjust quantities, add delivery details, and confirm — demo checkout, no payment taken.</p>
+</div></section>
+<section><div class="container layout-2">
+  <div class="form-card">
+    <h2 style="margin-top:0">🧺 Order Items</h2>
+    <div id="order-items"></div>
+    <div style="margin-top:1.2rem">
+      <div class="summary-row"><span>Subtotal</span><strong id="sum-subtotal">$0.00</strong></div>
+      <div class="summary-row"><span>Delivery (free over $30)</span><strong id="sum-delivery">$0.00</strong></div>
+      <div class="summary-row"><span>Tax (8%)</span><strong id="sum-tax">$0.00</strong></div>
+      <div class="summary-row summary-total"><span>Total</span><span id="sum-total">$0.00</span></div>
+    </div>
+    <p style="margin-top:1.2rem"><a class="btn btn-ghost" href="menu.html">← Add More Dishes</a></p>
+  </div>
+  <div class="form-card">
+    <h2 style="margin-top:0">🛵 Delivery Details</h2>
+    <form id="order-form" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="ord-name">Full name</label><input id="ord-name" type="text" placeholder="Your name" autocomplete="name"></div>
+        <div class="field"><label for="ord-phone">Phone</label><input id="ord-phone" type="tel" placeholder="+1 555 000 1234" autocomplete="tel"></div>
+        <div class="field full"><label for="ord-address">Delivery address</label><input id="ord-address" type="text" placeholder="House, street, area" autocomplete="street-address"></div>
+        <div class="field"><label for="ord-time">Delivery time</label>
+          <select id="ord-time"><option>As soon as possible</option><option>In 1 hour</option><option>In 2 hours</option><option>This evening</option></select></div>
+        <div class="field"><label for="ord-pay">Payment (demo)</label>
+          <select id="ord-pay"><option>Cash on delivery</option><option>Card on delivery</option></select></div>
+        <div class="field full"><label for="ord-note">Note for the kitchen (optional)</label><textarea id="ord-note" rows="2" placeholder="Less spicy, extra raita…"></textarea></div>
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:100%;margin-top:1.2rem">Place Demo Order →</button>
+      <p style="color:var(--muted);font-size:.9rem;text-align:center">Demo only — no real order, payment or delivery.</p>
+    </form>
+    <div class="success-box" id="order-success" role="status"></div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" style="color:#fff"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b45309"/><circle cx="32" cy="32" r="24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-dasharray="4 4"/><path d="M32 14c4 7 10 10 10 18a10 10 0 1 1-20 0c0-8 6-11 10-18z" fill="#f59e0b"/><path d="M32 26c2 3.5 5 5 5 9a5 5 0 1 1-10 0c0-4 3-5.5 5-9z" fill="#fff7ed"/></svg><span>Saffron House<small>Kitchen &amp; Grill</small></span></a>
+        <p style="opacity:.85;max-width:20rem">An original restaurant concept demo. Fresh, warm and made with care — every single day.</p>
+        <form class="newsletter-form" style="display:flex;gap:.5rem;margin-top:1rem">
+          <input type="email" placeholder="Email for offers" aria-label="Email for offers" style="flex:1;padding:.7rem .9rem;border-radius:999px;border:0;min-width:0">
+          <button class="btn btn-primary" type="submit" style="padding:.7rem 1.1rem">Join</button>
+        </form>
+      </div>
+      <div><h4>Explore</h4><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="order.html">Order Online</a><a href="reservation.html">Reservation</a><a href="contact.html">Contact &amp; FAQ</a></div>
+      <div><h4>Account</h4><a href="account.html">My Account</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a><a href="order.html">My Order</a><a href="reservation.html">Book a Table</a></div>
+      <div><h4>Visit Us</h4><p style="margin:.2rem 0">128 Spice Lane<br>Open daily 11 AM – 11 PM<br>☎ +1 (555) 012-3456<br>✉ hello@saffronhouse.example</p></div>
+    </div>
+    <div class="copyright">© 2026 Saffron House — original demo concept. No real orders are processed on this site.</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
